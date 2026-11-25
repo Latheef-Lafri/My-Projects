@@ -1,4 +1,4 @@
-/**
+/*
  * Local Tourist Day-Visit Planner and Information System
  * Database Connection Module (mysql2/promise)
  * Author: Ahmed ALL (E2410186)
