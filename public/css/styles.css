@@ -914,9 +914,9 @@ h1, h2, h3, h4, h5, h6 {
   text-align: center;
 }
 
-/* ========================================================
+/*
    One-Day Planner (FR-5.1, FR-5.2, FR-5.3, FR-5.4)
-   ======================================================== */
+   */
 .planner-layout {
   display: grid;
   grid-template-columns: 1.8fr 1.2fr;
