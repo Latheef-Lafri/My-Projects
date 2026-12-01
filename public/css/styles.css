@@ -797,9 +797,9 @@ h1, h2, h3, h4, h5, h6 {
   flex: 1;
 }
 
-/* ========================================================
+/* 
    Attraction Details Page (FR-3.1, FR-3.2, FR-3.3, FR-4.1)
-   ======================================================== */
+    */
 .place-detail-hero {
   border: 1px solid var(--border-color);
   border-radius: var(--radius-md);
