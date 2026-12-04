@@ -1,10 +1,4 @@
--- ========================================================
--- Local Tourist Day-Visit Planner and Information System
--- Database Schema: schema.sql
--- Compatible with MySQL 5.7+ / 8.0+ / MariaDB 10.3+
--- Author: Ahmed ALL (E2410186)
--- Course: ITE2953 Programming Group Project 25S2
--- ========================================================
+
 
 CREATE DATABASE IF NOT EXISTS `tourist_planner_db` 
 CHARACTER SET utf8mb4 
