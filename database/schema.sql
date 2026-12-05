@@ -13,10 +13,10 @@ DROP TABLE IF EXISTS `tourist_places`;
 DROP TABLE IF EXISTS `categories`;
 DROP TABLE IF EXISTS `admins`;
 
--- --------------------------------------------------------
+
 -- Table: admins
--- Stores authenticated administrators with bcrypt password hash
--- --------------------------------------------------------
+
+
 CREATE TABLE `admins` (
   `admin_id` INT AUTO_INCREMENT PRIMARY KEY,
   `name` VARCHAR(100) NOT NULL,
@@ -27,11 +27,7 @@ CREATE TABLE `admins` (
   INDEX `idx_admin_email` (`email`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- --------------------------------------------------------
--- Table: categories
--- Stores tourist attraction categories
--- Categories: Religious, Heritage, Nature, Beach, Educational, Landmark, Recreation
--- --------------------------------------------------------
+
 CREATE TABLE `categories` (
   `category_id` INT AUTO_INCREMENT PRIMARY KEY,
   `category_name` VARCHAR(50) NOT NULL UNIQUE,
@@ -40,11 +36,7 @@ CREATE TABLE `categories` (
   INDEX `idx_category_name` (`category_name`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- --------------------------------------------------------
--- Table: tourist_places
--- Stores detailed records of attractions within 25 km radius of Sammanthurai
--- Referential integrity maintained with categories table (RESTRICT on delete to fulfill FR-8.3)
--- --------------------------------------------------------
+
 CREATE TABLE `tourist_places` (
   `place_id` INT AUTO_INCREMENT PRIMARY KEY,
   `place_name` VARCHAR(150) NOT NULL,
@@ -72,10 +64,10 @@ CREATE TABLE `tourist_places` (
     ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- --------------------------------------------------------
+
 -- Table: visit_plans
 -- Stores one-day itinerary metadata (for saved/shared plans)
--- --------------------------------------------------------
+
 CREATE TABLE `visit_plans` (
   `plan_id` VARCHAR(64) PRIMARY KEY,
   `plan_name` VARCHAR(150) NOT NULL DEFAULT 'My One-Day Plan',
@@ -83,11 +75,7 @@ CREATE TABLE `visit_plans` (
   `updated_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- --------------------------------------------------------
--- Table: visit_plan_items
--- Stores ordered attraction stops in each one-day plan
--- Referential integrity maintained with tourist_places table
--- --------------------------------------------------------
+
 CREATE TABLE `visit_plan_items` (
   `item_id` INT AUTO_INCREMENT PRIMARY KEY,
   `plan_id` VARCHAR(64) NOT NULL,
